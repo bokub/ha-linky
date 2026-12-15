@@ -1,4 +1,4 @@
-FROM alpine:latest
+FROM alpine:3.24
 
 LABEL org.opencontainers.image.source=https://github.com/bokub/ha-linky
 LABEL org.opencontainers.image.description="HA Linky Standalone"
