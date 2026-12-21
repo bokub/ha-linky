@@ -11,7 +11,7 @@ arch:
 homeassistant_api: true
 hassio_api: true
 map:
-  - addon_config
+  - app_config
 options:
   meters:
     - prm: ''
