@@ -35,7 +35,8 @@ export class HomeAssistantClient {
 
   public connect(): Promise<void> {
     return new Promise((resolve, reject) => {
-      const client: ws.client = new ws.client();
+      // Home Assistant sends all its entities in a single frame, which can exceed the 1 MiB default
+      const client: ws.client = new ws.client({ maxReceivedFrameSize: 64 * 1024 * 1024 });
 
       client.addListener('connectFailed', function (error) {
         reject('Connection with Home Assistant failed : ' + error.toString());
